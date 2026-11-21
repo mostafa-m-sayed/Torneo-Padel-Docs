@@ -4,141 +4,462 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Torneo Padel — Run padel tournaments from your phone</title>
-<meta name="description" content="Free padel tournament app for iPhone and Android: groups, Americano or Mexicano, automatic schedules and courts, live scores, knockouts and leagues. Players request to join, and clubs get their own community with standings, seasons and trophies. No ads.">
+<meta name="description" content="Free padel tournament app for organizers and players, on iPhone and Android: groups, Americano or Mexicano, automatic schedules and courts, live scores, knockouts and leagues. Players sign up and see their own matches; clubs get a community with standings, seasons and trophies. No ads.">
+<meta property="og:title" content="Torneo Padel — for tournament organizers and players">
+<meta property="og:description" content="Run your padel tournament from your phone, from the draw to the trophy. Free, Arabic and English, no ads.">
+<meta property="og:image" content="assets/s-matches-you.jpg">
 <link rel="icon" type="image/png" href="assets/app-icon.png">
 <style>
   :root {
     --navy-top: #10306a; --navy-bottom: #040a1c; --card: rgba(255,255,255,0.06);
-    --line: rgba(91,140,255,0.25); --text: #ffffff; --soft: #b9c8ee; --gold: #f5b82e;
+    --card-strong: rgba(255,255,255,0.09); --line: rgba(91,140,255,0.25);
+    --text: #ffffff; --soft: #b9c8ee; --gold: #f5b82e; --blue: #3d8bff;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0; color: var(--text); line-height: 1.6;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-    background: linear-gradient(180deg, var(--navy-top) 0%, var(--navy-bottom) 55%, #02050f 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, var(--navy-top) 0%, #0a1a3d 40%, var(--navy-bottom) 100%);
     background-attachment: fixed;
   }
-  main { max-width: 1040px; margin: 0 auto; padding: 64px 20px 40px; }
-  .hero { text-align: center; }
-  .hero img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 16px 50px rgba(245,184,46,0.25), 0 10px 30px rgba(0,0,0,0.5); }
-  h1 { font-size: 44px; margin: 24px 0 6px; letter-spacing: -0.5px; }
-  .bar { width: 72px; height: 6px; border-radius: 3px; background: var(--gold); margin: 0 auto 18px; }
-  .tagline { font-size: 20px; color: var(--soft); margin: 0 auto 10px; max-width: 620px; }
-  .facts { color: var(--gold); font-weight: 600; letter-spacing: 0.3px; margin-bottom: 30px; }
-  .stores { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .store {
-    display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 190px;
-    padding: 10px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.35);
-    background: rgba(0,0,0,0.35); color: #fff; text-decoration: none;
-  }
-  .store.live { background: #fff; color: #0b1d44; border-color: #fff; }
-  .store.live small { color: #42507a; }
-  .store small { font-size: 11px; color: var(--soft); text-transform: uppercase; letter-spacing: 1px; }
-  .store span { font-size: 19px; font-weight: 700; }
-  .shots { display: flex; gap: 18px; justify-content: center; margin: 56px 0 24px; overflow-x: auto; padding-bottom: 8px; }
-  .shots img { width: 220px; border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.55); flex: 0 0 auto; }
-  h2 { text-align: center; font-size: 30px; margin: 56px 0 8px; }
-  .sub { text-align: center; color: var(--soft); margin: 0 auto 28px; max-width: 640px; }
+  a { color: #8fb4ff; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav { display: flex; gap: 18px; font-size: 15px; }
+  .nav a { color: var(--soft); text-decoration: none; }
+  .nav a:hover { color: #fff; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; padding: 40px 0 70px; }
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(245,184,46,0.55);
+          color: var(--gold); font-weight: 600; font-size: 14px; background: rgba(245,184,46,0.08); }
+  .hero h1 { font-size: 54px; line-height: 1.08; margin: 18px 0 14px; letter-spacing: -1px; }
+  .hero h1 span { color: var(--gold); }
+  .hero .lead { font-size: 20px; color: var(--soft); max-width: 540px; margin: 0 0 26px; }
+  .badges { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .badges a { display: inline-block; transition: transform .15s; }
+  .badges a:hover { transform: translateY(-2px); }
+  .badges .apple img { height: 52px; width: auto; }
+  .badges .google img { height: 76px; width: auto; margin: -12px; }  /* the Play badge has its own padding */
+  .facts { margin-top: 18px; color: var(--soft); font-size: 15px; }
+  .facts b { color: #fff; }
+
+  /* Three tilted phones */
+  .phones { position: relative; height: 560px; perspective: 1400px; }
+  .phone { position: absolute; width: 230px; border-radius: 34px; padding: 7px; background: #0b1530;
+           border: 2px solid #2c4a8a; box-shadow: 0 30px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05) inset; }
+  .phone img { border-radius: 27px; }
+  .phones .p1 { left: 4%; top: 70px; transform: rotateY(18deg) rotateZ(-6deg); opacity: .92; }
+  .phones .p2 { left: 31%; top: 0; width: 250px; z-index: 2; }
+  .phones .p3 { right: 2%; top: 70px; transform: rotateY(-18deg) rotateZ(6deg); opacity: .92; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  h2 { font-size: 36px; margin: 0 0 8px; text-align: center; letter-spacing: -0.5px; }
+  .sub { text-align: center; color: var(--soft); margin: 0 auto 36px; max-width: 680px; font-size: 18px; }
+  .eyebrow { text-align: center; color: var(--gold); font-weight: 700; letter-spacing: 1.5px; font-size: 13px; text-transform: uppercase; }
+
+  /* Video */
+  .video-box { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; max-width: 900px; margin: 0 auto; }
+  .video-box .phone { position: relative; width: 300px; }
+  .video-box video { width: 100%; border-radius: 27px; display: block; background: #000; }
+  .chapters { list-style: none; padding: 0; margin: 0; counter-reset: c; }
+  .chapters li { counter-increment: c; padding: 10px 0 10px 46px; position: relative; color: var(--soft); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .chapters li::before { content: counter(c); position: absolute; left: 0; top: 9px; width: 30px; height: 30px; border-radius: 50%;
+                         background: rgba(61,139,255,0.18); color: #8fb4ff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .chapters li b { color: #fff; }
+  .chapters li { cursor: pointer; transition: color .2s; }
+  .chapters li.on { color: #fff; }
+  .chapters li.on::before { background: var(--gold); color: #0b1d44; }
+  .video-box video { cursor: pointer; }
+
+  /* New strip */
+  .new-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .new-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .new-card .tag { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: .5px; }
+  .new-card h3 { margin: 6px 0 6px; font-size: 17px; }
+  .new-card p { margin: 0; color: var(--soft); font-size: 14.5px; }
+
+  /* Feature rows */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin: 0 auto 72px; max-width: 980px; }
+  .row:last-child { margin-bottom: 0; }
+  .row.flip .shot { order: 2; }
+  .row .shot { display: flex; justify-content: center; gap: 16px; }
+  .row .shot .phone { position: relative; width: 240px; }
+  .row .shot .phone.small { width: 200px; margin-top: 40px; }
+  .row h3 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.3px; }
+  .row .kicker { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .row p { color: var(--soft); font-size: 17px; margin: 0 0 14px; }
+  .row ul { color: var(--soft); padding-left: 20px; margin: 0; }
+  .row li { margin-bottom: 6px; }
+  .row li b { color: #fff; }
+  .how { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(61,139,255,0.10); border: 1px solid rgba(61,139,255,0.3); font-size: 15px; color: #d6e3ff; }
+  .how b { color: #fff; }
+
+  /* Community */
+  .community { background: linear-gradient(180deg, rgba(245,184,46,0.07), rgba(245,184,46,0.02)); border-top: 1px solid rgba(245,184,46,0.2); border-bottom: 1px solid rgba(245,184,46,0.2); }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .points div { background: var(--card-strong); border-radius: 12px; padding: 12px; text-align: center; }
+  .points b { display: block; font-size: 22px; color: var(--gold); }
+  .points span { font-size: 13px; color: var(--soft); }
+
+  /* Formats */
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--soft); font-size: 15px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .step::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: #10213f; font-weight: 800; margin-bottom: 10px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; counter-increment: s; }
+  .step::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #0b1d44; font-weight: 800; margin-bottom: 10px; }
   .step h3 { margin: 0 0 4px; font-size: 17px; }
   .step p { margin: 0; color: var(--soft); font-size: 15px; }
-  .ar { direction: rtl; text-align: center; color: var(--soft); margin-top: 48px; font-size: 17px; }
-  footer { text-align: center; margin-top: 56px; padding: 24px 20px 40px; font-size: 13px; color: #8e9bbf; border-top: 1px solid rgba(255,255,255,0.08); }
+
+  /* FAQ */
+  .faq { max-width: 800px; margin: 0 auto; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--soft); margin: 10px 0 0; }
+
+  /* Final CTA + footer */
+  .cta { text-align: center; }
+  .cta .badges { justify-content: center; margin-top: 22px; }
+  .arabic { text-align: center; color: var(--soft); margin-top: 18px; font-size: 17px; }
+  footer { text-align: center; color: #8ea2cf; font-size: 14px; padding: 36px 20px 48px; border-top: 1px solid rgba(255,255,255,0.06); }
   footer a { color: #b9c8ee; }
-  @media (max-width: 760px) {
-    h1 { font-size: 34px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 20px; }
+    .hero .lead { margin-left: auto; margin-right: auto; }
+    .badges { justify-content: center; }
+    .phones { height: 430px; max-width: 520px; margin: 0 auto; width: 100%; }
+    .phone { width: 170px; } .phones .p2 { width: 190px; left: 50%; margin-left: -95px; }
+    .phones .p1 { left: 0; top: 60px; } .phones .p3 { right: 0; top: 60px; }
+    .video-box { grid-template-columns: 1fr; justify-items: center; gap: 28px; }
+    .video-box .phone { width: 260px; }
+    .new-grid { grid-template-columns: 1fr 1fr; }
+    .row, .row.flip { grid-template-columns: 1fr; gap: 26px; }
+    .row.flip .shot { order: 0; }
     .grid, .steps { grid-template-columns: 1fr; }
-    .shots { justify-content: flex-start; }
-    .shots img { width: 180px; }
+    .nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 38px; }
+    h2 { font-size: 28px; }
+    .new-grid { grid-template-columns: 1fr; }
+    .phones { height: 360px; }
+    .phone { width: 135px; padding: 5px; border-radius: 24px; } .phone img { border-radius: 19px; }
+    .phones .p2 { width: 160px; margin-left: -80px; }
+    .row .shot .phone { width: 200px; } .row .shot .phone.small { display: none; }
   }
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <img src="assets/app-icon.png" alt="Torneo Padel app icon">
-    <h1>Torneo Padel</h1>
-    <div class="bar"></div>
-    <p class="tagline">Run your whole padel tournament from your phone, from the draw to the trophy.</p>
-    <p class="facts">iPhone &amp; Android · Free · No account needed · No ads</p>
-    <div class="stores">
-      <a class="store live" href="https://apps.apple.com/app/id6810219716"><small>Download on the</small><span>App Store</span></a>
-      <a class="store live" href="https://play.google.com/store/apps/details?id=com.mostafa.padeltorneo"><small>Get it on</small><span>Google Play</span></a>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#"><img src="assets/app-icon.png" alt="">Torneo Padel</a>
+    <nav class="nav">
+      <a href="#video">Watch</a>
+      <a href="#new">What's new</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#players">Players</a>
+      <a href="#community">Communities</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="pill">For tournament organizers and players</span>
+      <h1>Run your padel tournament <span>from your phone.</span></h1>
+      <p class="lead">From the draw to the trophy: schedules, courts and live scores for the organizer — and for every player, their own matches, the standings and their club's rankings.</p>
+      <div class="badges">
+        <a class="apple" href="https://apps.apple.com/app/id6810219716"><img src="assets/badge-app-store.svg" alt="Download on the App Store"></a>
+        <a class="google" href="https://play.google.com/store/apps/details?id=com.mostafa.padeltorneo"><img src="assets/badge-google-play.png" alt="Get it on Google Play"></a>
+      </div>
+      <p class="facts"><b>Free</b> · Arabic &amp; English · No account needed to start · <b>No ads</b></p>
     </div>
-  </section>
-
-  <div class="shots">
-    <img src="assets/community-standings.jpg" alt="A club community with this month's standings">
-    <img src="assets/06-schedule_live.jpg" alt="Schedule with named courts and live scores">
-    <img src="assets/14-am_matches.jpg" alt="Americano matches with rotating partners and sit-outs">
-    <img src="assets/10-knockout_live.jpg" alt="Knockout bracket filling in as results come in">
-    <img src="assets/12-results.jpg" alt="Results podium ready to share">
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><img src="assets/s-overview.jpg" alt=""></div>
+      <div class="phone p2"><img src="assets/s-matches-you.jpg" alt=""></div>
+      <div class="phone p3"><img src="assets/s-league-menu.jpg" alt=""></div>
+    </div>
   </div>
+</div>
 
-  <h2>Two ways to play</h2>
-  <p class="sub">Pick the format at setup. The app handles the rest.</p>
-  <div class="grid">
-    <div class="card"><h3>🏆 Groups → Knockout</h3><p>Fixed pairs play in groups, then a seeded bracket up to 64 teams, with byes and an optional third-place match.</p></div>
-    <div class="card"><h3>📊 Groups → Mini League</h3><p>The qualifiers play each other once and the final table crowns the champion.</p></div>
-    <div class="card"><h3>🔄 Americano</h3><p>4 to 40 players, a new partner every round, the same number of matches for everyone and fair sit-outs.</p></div>
-    <div class="card"><h3>🇲🇽 Mexicano</h3><p>Like Americano, but each round is made from the standings — 1st and 4th play 2nd and 3rd — so close players meet.</p></div>
-    <div class="card"><h3>🎯 Points or games</h3><p>Play Americano or Mexicano to 16, 21, 24 or 32 points, or to a short or long set.</p></div>
-    <div class="card"><h3>🥇 Final and consolation</h3><p>Americano groups lead to a final, and the other players keep playing in consolation groups by level.</p></div>
-    <div class="card"><h3>⚖️ Fair by design</h3><p>Balanced random draws, no team playing twice in a round, and partners that don't repeat.</p></div>
+<!-- Video -->
+<section id="video">
+  <div class="wrap">
+    <p class="eyebrow">See it in a minute</p>
+    <h2>A whole tournament, one app</h2>
+    <p class="sub">A quick, calm tour: start a tournament, follow the matches, switch to the final or consolation, see your stats and your club's rankings.</p>
+    <div class="video-box">
+      <div class="phone">
+        <video id="tour" src="assets/tour.mp4" poster="assets/tour-poster.jpg" autoplay muted loop playsinline preload="metadata" title="Tap to pause or play"></video>
+      </div>
+      <ol class="chapters" id="chapters">
+        <li data-t="3.6"><b>Create</b> — pick Groups, Americano or Mexicano.</li>
+        <li data-t="8.2"><b>Play</b> — the tournament opens on its matches; yours are marked “You”.</li>
+        <li data-t="14.3"><b>At a glance</b> — the next match and the live leaderboard.</li>
+        <li data-t="17.9"><b>Final or consolation</b> — one menu, your league opens first.</li>
+        <li data-t="31.5"><b>Schedule</b> — every court and round, your matches highlighted.</li>
+        <li data-t="39.6"><b>Sign-ups</b> — see who's in, with partners.</li>
+        <li data-t="43"><b>Your stats</b> and <b>your club's standings</b>.</li>
+      </ol>
+    </div>
   </div>
+</section>
 
-  <h2>Everything on match day</h2>
-  <p class="sub">Built for organizers on the move, and for everyone watching.</p>
-  <div class="grid">
-    <div class="card"><h3>📅 Schedules and courts</h3><p>Fixtures and courts are assigned automatically. Name your courts to match the venue.</p></div>
-    <div class="card"><h3>⚡ Scores in seconds</h3><p>Tap a match, tap a quick score, done. Standings update instantly.</p></div>
-    <div class="card"><h3>📱 Follow live</h3><p>Share the tournament code: players and fans follow scores and brackets on their own phones, iPhone or Android.</p></div>
-    <div class="card"><h3>🔀 Change the order</h3><p>Drag and drop to swap matches; the app blocks swaps that don't work.</p></div>
-    <div class="card"><h3>🖨️ Table and PDF</h3><p>See the whole day as rounds × courts, then print or share it as a PDF.</p></div>
-    <div class="card"><h3>🎉 Share the podium</h3><p>A ready-made results picture and message for WhatsApp, Instagram or the club group.</p></div>
+<!-- What's new -->
+<section id="new">
+  <div class="wrap">
+    <p class="eyebrow">What's new in 1.4</p>
+    <h2>Made simpler on match day</h2>
+    <p class="sub">Already using Torneo Padel? Here is what changed.</p>
+    <div class="new-grid">
+      <div class="new-card"><div class="tag">MATCHES FIRST</div><h3>Opens on the matches</h3><p>A tournament being played opens straight on its matches. The Overview shows the next match and a “Go to matches” button.</p></div>
+      <div class="new-card"><div class="tag">YOUR MATCHES</div><h3>Marked “You”</h3><p>Sign in and pick your name once (“That's me”): your matches stand out in every list, schedule and bracket.</p></div>
+      <div class="new-card"><div class="tag">MAIN OR CONSOLATION</div><h3>One simple menu</h3><p>Switch between group stage, final and consolation from one menu. Your league is marked and opens first, on your group.</p></div>
+      <div class="new-card"><div class="tag">SIGN-UPS</div><h3>Waiting list &amp; Who's in</h3><p>When it's full, requests line up and you see your place. Everyone sees who's in, with partners, by name.</p></div>
+      <div class="new-card"><div class="tag">PARTNERS</div><h3>Partner needed</h3><p>Ask to join without a partner yet — others see you're looking. A partner with an account confirms the pair.</p></div>
+      <div class="new-card"><div class="tag">PROFILE</div><h3>My stats</h3><p>Every tournament you finished, your medals, win rate, best partners and toughest opponents.</p></div>
+      <div class="new-card"><div class="tag">ORGANIZERS</div><h3>Players by name, end early</h3><p>Add players who don't use the app, search accounts by name, end a tournament early or cancel it.</p></div>
+      <div class="new-card"><div class="tag">COMMUNITIES</div><h3>Invitations</h3><p>Community admins invite players; they get a notification and join in one tap.</p></div>
+    </div>
   </div>
+</section>
 
-  <h2>Play together</h2>
-  <p class="sub">Run it yourself, or let players sign up. An account is free and optional.</p>
-  <div class="grid">
-    <div class="card"><h3>⚡ Tournament on the fly</h3><p>Type the names and play — nobody needs an account. Perfect for a quick session at the club.</p></div>
-    <div class="card"><h3>🙋 Players request to join</h3><p>Open registration and share the code. Players ask to join with their partner and a message; you accept, then start with one tap.</p></div>
-    <div class="card"><h3>🤝 Co-admins</h3><p>Pick up to two helpers to accept requests, enter scores and advance stages while you play (Premium).</p></div>
-    <div class="card"><h3>👤 Player profiles</h3><p>Sign in with Apple, Google or email: a username, your photo, and your tournaments on every phone.</p></div>
-    <div class="card"><h3>🔔 Notifications</h3><p>Players hear when they're accepted and when their match is up next; organizers when someone asks to join.</p></div>
-    <div class="card"><h3>💳 Entry fees</h3><p>See who paid at a glance: players tap "I paid", you confirm, and remind the rest in one tap. The app never handles the money (Premium).</p></div>
-    <div class="card"><h3>🛡️ Safe and respectful</h3><p>Offensive names are blocked, and anyone can report or block a player in two taps.</p></div>
+<!-- Organizers -->
+<section id="organizers">
+  <div class="wrap">
+    <p class="eyebrow">For organizers</p>
+    <h2>Less admin, more padel</h2>
+    <p class="sub">Set it up in minutes, then run the whole day from your phone — or share the scoring with co-admins.</p>
+
+    <div class="row">
+      <div class="shot"><div class="phone"><img src="assets/s-schedule-you.jpg" alt="Schedule with courts and rounds" loading="lazy"></div></div>
+      <div>
+        <div class="kicker">Schedules &amp; live scores</div>
+        <h3>The draw, the courts, the order — done</h3>
+        <p>Fair random draws, courts and rounds assigned automatically, no team playing twice in a round. Tap a match, enter the score, and the standings update for everyone.</p>
+        <ul>
+          <li><b>Groups → Knockout</b> or <b>Mini League</b>, <b>Americano</b> or <b>Mexicano</b></li>
+          <li>Drag and drop to change the order; print the day as a PDF</li>
+          <li>Name your courts to match the venue</li>
+        </ul>
+        <div class="how"><b>How:</b> Create → pick the format, courts and scoring → add players → Randomize → Start.</div>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-requests.jpg" alt="Organizer's requests" loading="lazy"></div>
+        <div class="phone small"><img src="assets/s-did-you-pay.jpg" alt="Did you pay? cards" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">Sign-ups</div>
+        <h3>Players request to join — you decide</h3>
+        <p>Share one link. Players ask with their partner (or say they need one), you accept, and a waiting list fills the free places in order. Add anyone yourself too — by account, or just by name for players without the app.</p>
+        <ul>
+          <li><b>Entry fees:</b> see who paid, with payment screenshots</li>
+          <li><b>Co-admins:</b> helpers who enter scores and advance stages</li>
+          <li><b>End early or cancel</b> when the courts run out</li>
+        </ul>
+        <div class="how"><b>How:</b> Create → “Players request to join” → share the link → accept from the Requests list.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-leaderboard.jpg" alt="Americano leaderboard" loading="lazy"></div>
+        <div class="phone small"><img src="assets/12-results.jpg" alt="Results podium" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">Finals, consolation &amp; podium</div>
+        <h3>Everyone keeps playing</h3>
+        <p>After the groups, the best go to the final — and the rest can play a consolation with its own podium. Two final groups end with a Super Final. When it's over, share a ready-made results picture.</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h2>Your club's community</h2>
-  <p class="sub">Every tournament your club runs adds up — standings, seasons and trophies.</p>
-  <div class="grid">
-    <div class="card"><h3>🏘 Communities</h3><p>Make a community for your club or group: members join with a code, admins run its tournaments.</p></div>
-    <div class="card"><h3>📈 Standings</h3><p>Your own scoring: points for every place, for going through and for each match won. Monthly and all-time tables.</p></div>
-    <div class="card"><h3>🌙 Seasons</h3><p>Calendar months, or your own dates — Ramadan or a Hijri month — with trophies for the top three when a season ends.</p></div>
-    <div class="card"><h3>🔁 Weekly tournaments</h3><p>Every week or every two weeks, registration opens by itself and the members get a notification.</p></div>
+<!-- Players -->
+<section id="players">
+  <div class="wrap">
+    <p class="eyebrow">For players</p>
+    <h2>Always know where you play</h2>
+    <p class="sub">Joined a tournament? Sign in, tap <b>That's me</b> on your name once — the app does the rest.</p>
+
+    <div class="row flip">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-matches-you.jpg" alt="Your matches marked You" loading="lazy"></div>
+        <div class="phone small"><img src="assets/s-overview.jpg" alt="Overview with the next match" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">Your matches</div>
+        <h3>Marked “You”, everywhere</h3>
+        <p>Your matches have a blue border and a “You” tag in the matches, the schedule and the bracket. The Overview shows what's next, and a notification tells you when you're up.</p>
+        <div class="how"><b>How:</b> open the tournament → Overview → <b>That's me</b> → pick your name.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-league-you.jpg" alt="League menu with You" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">Final or consolation</div>
+        <h3>Your league opens first</h3>
+        <p>One menu switches between group stage, final, Super Final and consolation. The one you play in is marked “You”, and the app opens on it — on your group.</p>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-whos-in.jpg" alt="Who's in" loading="lazy"></div>
+        <div class="phone small"><img src="assets/s-waiting.jpg" alt="Waiting list position" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">Sign up</div>
+        <h3>Join with your partner — or find one</h3>
+        <p>Ask to join from the link, see who's in and your place on the waiting list. No partner yet? Tap “Partner needed” and add them later. A partner with an account confirms from their own phone.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-stats.jpg" alt="My stats on the profile" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">Your profile</div>
+        <h3>My stats</h3>
+        <p>Tournaments played, matches won, win rate and medals — plus your best partners and toughest opponents, from every tournament you finished.</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h2>Up and running in minutes</h2>
-  <div class="steps" style="margin-top: 24px;">
-    <div class="step"><h3>Set it up</h3><p>Choose the format, courts and scoring.</p></div>
-    <div class="step"><h3>Add players</h3><p>Type the names — or let players request to join — then randomize a fair draw.</p></div>
-    <div class="step"><h3>Play</h3><p>Share the code and enter scores as matches finish.</p></div>
+<!-- Community competition -->
+<section id="community" class="community">
+  <div class="wrap">
+    <p class="eyebrow">Communities &amp; seasons</p>
+    <h2>Compete with your club, all season</h2>
+    <p class="sub">Every tournament your community plays adds up. Climb the standings, win the season, collect trophies.</p>
+
+    <div class="row">
+      <div class="shot">
+        <div class="phone"><img src="assets/s-community.jpg" alt="Community standings" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="kicker">The standings</div>
+        <h3>Points for every tournament</h3>
+        <p>Members earn points in every community tournament — so turning up and playing well both count.</p>
+        <div class="points">
+          <div><b>Medals</b><span>trophy points for 1st, 2nd and 3rd (and consolation)</span></div>
+          <div><b>Taking part</b><span>points for every tournament played</span></div>
+          <div><b>Matches</b><span>points for every match won</span></div>
+        </div>
+        <ul style="margin-top:16px">
+          <li><b>Seasons:</b> every month, or your own dates (a Ramadan Cup, a summer league)</li>
+          <li><b>Season trophies</b> when it closes, plus the all-time table</li>
+          <li><b>Member records:</b> each player's tournaments, medals and points</li>
+          <li><b>Weekly tournaments</b> that open by themselves, and <b>invitations</b> for new members</li>
+          <li>Share the standings as Excel or PDF</li>
+        </ul>
+        <div class="how"><b>How:</b> Home → Communities → create your club → link your tournaments to it.</div>
+      </div>
+    </div>
   </div>
+</section>
 
-  <p class="ar">تورنيو بادل متوفر بالعربية والإنجليزية · نظّم بطولات البادل من هاتفك</p>
-</main>
+<!-- Formats -->
+<section id="formats">
+  <div class="wrap">
+    <p class="eyebrow">Formats</p>
+    <h2>Play it your way</h2>
+    <p class="sub">Pick the format at setup. The app handles the rest.</p>
+    <div class="grid">
+      <div class="card"><h3>🏆 Groups → Knockout</h3><p>Group stage, then quarter-finals, semis and a final — with a third-place match if you like.</p></div>
+      <div class="card"><h3>📊 Groups → Mini League</h3><p>The qualifiers play each other once and the final table crowns the champion.</p></div>
+      <div class="card"><h3>🔄 Americano</h3><p>New partner every round, partners never repeat. One rotation, or groups → final.</p></div>
+      <div class="card"><h3>🇲🇽 Mexicano</h3><p>Each round is drawn from the current ranking, so close players meet.</p></div>
+      <div class="card"><h3>🎯 Points or games</h3><p>Play to 16, 21, 24 or 32 points, or to a short or long set.</p></div>
+      <div class="card"><h3>⚖️ Fair by design</h3><p>Balanced draws, fair sit-outs, nobody plays twice in a round.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="start">
+  <div class="wrap">
+    <p class="eyebrow">New here?</p>
+    <h2>Up and running in minutes</h2>
+    <p class="sub">No account needed to run your first tournament.</p>
+    <div class="steps">
+      <div class="step"><h3>Set it up</h3><p>Create → choose the format, courts and scoring.</p></div>
+      <div class="step"><h3>Add players</h3><p>Type the names — or let players request to join — then randomize a fair draw.</p></div>
+      <div class="step"><h3>Play</h3><p>Share the code or link and enter scores as matches finish. Everyone follows live.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <p class="sub">More on the <a href="support.html">support page</a>.</p>
+    <details><summary>Is it free?</summary><p>Yes. Running tournaments is free, with no ads. Premium adds extras like co-admins, entry-fee tracking and more big tournaments a month.</p></details>
+    <details><summary>Do players need the app or an account?</summary><p>No. Anyone with the code can follow the tournament. Players who sign in can request to join, see their matches marked “You”, get notified when they're up and build their stats.</p></details>
+    <details><summary>How do I see my own matches?</summary><p>Open the tournament, go to Overview and tap <b>That's me</b>, then pick your name. Your matches are marked in every list from then on. If the organizer added you by your account, it's automatic.</p></details>
+    <details><summary>What if the tournament has a consolation?</summary><p>Use the menu above the matches to switch between the main draw and the consolation. The one you play in is marked “You” and opens first.</p></details>
+    <details><summary>How do community points and seasons work?</summary><p>Every tournament linked to a community gives its members points for medals, for taking part and for each match won. Seasons run every month or on custom dates; when a season closes, the top players get season trophies.</p></details>
+    <details><summary>Does it work in Arabic?</summary><p>Yes — the whole app is in Arabic and English, right-to-left included.</p></details>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready for your next tournament?</h2>
+    <p class="sub">Free on iPhone and Android.</p>
+    <div class="badges">
+      <a class="apple" href="https://apps.apple.com/app/id6810219716"><img src="assets/badge-app-store.svg" alt="Download on the App Store"></a>
+      <a class="google" href="https://play.google.com/store/apps/details?id=com.mostafa.padeltorneo"><img src="assets/badge-google-play.png" alt="Get it on Google Play"></a>
+    </div>
+    <p class="arabic" dir="rtl" lang="ar">تورنيو بادل متوفر بالعربية والإنجليزية · نظّم بطولات البادل من هاتفك</p>
+  </div>
+</section>
 
 <footer>
   &copy; 2026 Mostafa Sayed. All rights reserved. ·
   <a href="support.html">Support</a> ·
   <a href="privacy.html">Privacy</a>
+  <br><span style="font-size:12px">Apple and the Apple logo are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span>
 </footer>
+<script>
+  // The tour video: tap to pause / play; the chapter list follows it.
+  (function () {
+    var v = document.getElementById('tour'), items = document.querySelectorAll('#chapters li');
+    if (!v) return;
+    v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+    items.forEach(function (li) {
+      li.addEventListener('click', function () { v.currentTime = parseFloat(li.dataset.t); v.play(); });
+    });
+    v.addEventListener('timeupdate', function () {
+      var cur = -1;
+      items.forEach(function (li, i) { if (v.currentTime >= parseFloat(li.dataset.t) - 0.1) cur = i; });
+      items.forEach(function (li, i) { li.classList.toggle('on', i === cur); });
+    });
+  })();
+</script>
 </body>
 </html>
