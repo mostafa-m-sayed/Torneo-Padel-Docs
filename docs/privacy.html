@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>Torneo Padel — Privacy Policy</h1>
-  <p class="subtitle">Last updated: November 21, 2026</p>
+  <p class="subtitle">Last updated: December 3, 2026</p>
 
   <p>Torneo Padel ("the app") is available for iPhone and Android. This policy
   explains what information the app handles and why. The short version: the
@@ -103,6 +103,17 @@
   including its player names and results. Only enter names that the players are
   happy to share with the people taking part.</p>
 
+  <h2>Coach analysis</h2>
+  <p>A coach (or anyone with an account) can record a padel match point by
+  point in Profile → Coach analysis: the four players (an account, or just a
+  typed name), how each point ended (winner, error, shot, forehand or
+  backhand, where an error went, first or second serve) and an optional
+  coach note per player. The app stores this in Google Cloud Firestore and
+  works out each player's numbers from it on the phone.</p>
+  <p>The match and its report can be seen only by the coach who recorded it
+  and by the players in it who have an account. A player can remove a match
+  from their own stats at any time; the coach can delete it.</p>
+
   <h2>Crash reports and usage statistics</h2>
   <p>The app (on iPhone and Android) uses Firebase Crashlytics and Google
   Analytics for Firebase to tell us when the app crashes and which features are used, so we
@@ -169,8 +180,9 @@
   Uninstalling the app removes the anonymous identifier from your device.</p>
   <p><strong>Deleting your account</strong> (Profile → Delete account) deletes
   your profile, username, photo, email and birth year, your tournament list,
-  your join requests, the communities you own (you leave the others) and
-  your sign-in. Tournaments you organized stay for
+  your join requests, the communities you own (you leave the others), the
+  coach analyses you recorded and your sign-in. In matches other coaches
+  recorded with you, your account is removed and only your name stays. Tournaments you organized stay for
   the players who took part, but without your username, and nobody can edit
   them any more.</p>
 
